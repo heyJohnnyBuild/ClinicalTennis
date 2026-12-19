@@ -1,0 +1,24 @@
+# Outputs and private inputs
+dist/
+demo/
+work/
+private/
+cache/
+.env*
+*.mp4
+*.webm
+*.m4a
+*.mov
+*.mkv
+*.avi
+*.wav
+*.jpg
+*.jpeg
+*.png
+*.json
+!examples/review.json
+!examples/rallies.mp4
+__pycache__/
+*.pyc
+.DS_Store
+.openai/

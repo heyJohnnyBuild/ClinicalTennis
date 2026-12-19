@@ -1,0 +1,8 @@
+ClinicalTennis
+Copyright 2026 ClinicalTennis contributors
+https://github.com/heyJohnnyBuild/ClinicalTennis
+
+The Apache License applies to the project software, workflow, documentation
+and example JSON. The sample video in examples/rallies.mp4 is distributed
+separately under the terms in examples/MEDIA.md. No third-party service
+or model is bundled. This project is independent of SwingVision and OpenAI.
