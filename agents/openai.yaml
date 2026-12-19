@@ -1,0 +1,13 @@
+interface:
+  display_name: 网球复盘助手
+  short_description: 用比赛录像创建个人网球看板，核对失误、战术和高光，持续跟踪进步
+  default_prompt: 请使用 $rally-review 为我搭建私人网球看板，按录像复盘并更新。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
