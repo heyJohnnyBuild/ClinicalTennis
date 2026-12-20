@@ -22,3 +22,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .openai/
+
+# Incomplete match imports and dashboard writes
+download.part
+matches.pending

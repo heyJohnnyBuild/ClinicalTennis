@@ -1,0 +1,41 @@
+name: ClinicalTennis checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Dashboard and media
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ensure media tools are available
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+      - name: Check offline builds and interface
+        run: |
+          python3 -B scripts/check.py
+          node scripts/check-ui.cjs
+          test -s assets/icon.svg
+      - name: Build the public example and verify its notice
+        run: |
+          python3 -B scripts/build.py "$RUNNER_TEMP/demo" examples/review.json examples/rallies.mp4
+          cmp NOTICE "$RUNNER_TEMP/demo/NOTICE"
+          cmp LICENSE "$RUNNER_TEMP/demo/LICENSE"
+          project_url=$(sed -n '3p' NOTICE)
+          test -n "$project_url"
+          grep -Fq "$project_url" README.md
