@@ -1,7 +1,7 @@
 interface:
   display_name: 网球复盘助手
-  short_description: 用比赛录像创建个人网球看板，核对失误、战术和高光，持续跟踪进步
-  default_prompt: 请使用 $rally-review 为我搭建私人网球看板，按录像复盘并更新。
+  short_description: 把自己的两球放在一起看，慢放到那一步，下次只练一件事
+  default_prompt: 请使用 $rally-review 为我搭建私人网球看板，把我当作网球新手，用照片和视频讲清楚发生了什么，下次怎么练。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
