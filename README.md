@@ -1,61 +1,68 @@
-# ClinicalTennis
+# ClinicalTennis · 把这球再看一遍
 
-**看清哪一分丢在哪，下一场只改一件事。** 用自己的 AI 助手和比赛录像生成私人中文网球看板。支持 SwingVision 的可访问单打录像、普通比赛和训练视频。
+**明明追上了，为什么还是没过网？** 从比赛里挑两球，看看差别。下次上场，只改一件事。
 
-[给 Agent 的搭建步骤](AGENTS.md) · [复盘规则](SKILL.md) · [三球轮廓样片](examples/rallies.mp4) · [示例数据](examples/review.json) · [English](#english)
+## 先看这两球
 
-## 给球友
+打开[这段 37 秒的比赛视频](examples/rallies.mp4)，盯着离镜头近的球员。先别看比分。
 
-把下面一段复制到支持读取仓库和执行代码的 ChatGPT Work 或 Codex 对话。无需先找技能分享按钮，也不用把账号交给任何人。
-
-> 请读取 https://github.com/heyJohnnyBuild/ClinicalTennis 的 AGENTS.md 和 SKILL.md。先检查代码，在我的账号里用仓库的固定模板搭建空白私人网球看板，使用独立私有目录。不要把数据传回 GitHub，不要填入演示记录。验证成功后给我入口。之后我在这个对话发网球录像或链接时，请按相同规则处理，保留历史、改判和选球。如果无法读取原片、执行脚本或私有建站，请说清实际缺少哪项能力。
-
-第一次可以用一小段自己的录像，附上「开场近端白衣服的是我」。可补充比分、特殊赛制、对手昵称和统计截图。以后继续在同一对话发片。网页本身没有后台任务，导入按钮会提示去对话里提交。仅分享这个仓库不会授予模型、视频处理或建站权限。
-
-## 看板能看什么
-
-| 栏目 | 用法 |
-| --- | --- |
-| 失误分析 | 看非受迫、受迫、双误、待核及证据时间轴，按来球、回球线路、拍数和关键分查看赢分与分母。 |
-| 集锦候选 | 区分「谁打得精彩」和「谁得分」。可跨场筛选、手选、连播、下载单球和最多八球合集。 |
-| 进步趋势 | 体能、战术、心理、技术各看前后片段。证据不足时留空，不生成分数。 |
-| 对手档案 | 按本人标记的昵称归档，把已验证的打法和下次值得试的打法分开。 |
-| 训练目标 | 一项最值得练的动作、测量方法、关联回合和教程。 |
-
-**判断边界**　录像的观察、意图推测、本人确认和平台标签要分开。脚本负责准备素材、检查证据、聚合统计和剪辑。逐球判断来自能查看画面的 Agent 或人工复核。不会凭一个链接凭空恢复遮挡落点，也没有独立运行的自动裁判模型。
-
-## 用三段匿名样片试跑
-
-[样片](examples/rallies.mp4) · [媒体条款](examples/MEDIA.md)
-
-| 样片时间 | 观察 | 判断 |
+| 拖到这里 | 看哪里 | 发生了什么 |
 | --- | --- | --- |
-| 00:00–00:09 | 追到短球后还在前冲 | 正手下网，复核为非受迫失误 |
-| 00:09–00:25 | 左右连续救球，对手封网 | 双方精彩，对手得分 |
-| 00:25–00:36.9 | 低位挑高后回位 | 本人确认得分，落点不清，保留原因待核 |
+| 约 6 秒 | 挥拍时，身体还在往前冲吗？ | 人追到了，球却碰了网，掉回自己这边。 |
+| 约 33 秒 | 往右前方救球后，脚往哪走？ | 这次他把球往上托。对手举拍时，他已经往回走了。 |
 
-三段来自一次真实单打，仅发布轮廓化的无声示意视频。样例日期、场次和昵称是占位值，技术评语依据原片。样例检验的是数据与看板流程，不能作为判线基准。
+再看 **第 23 秒**。他刚追到右边，又掉头跑去左边。球虽然救回来了，对手在网前还是够得到。打高一点能争取时间，也要看对手站在哪里。
 
-开发环境需要 Python 3.10+ 和含 libx264 的 FFmpeg、ffprobe。前端使用浏览器原生 HTML/CSS/JS。Node.js 仅用于界面检查。在仓库根目录执行：
+这三球来自真实比赛。为了保护球员隐私，视频只保留了人的轮廓，球有时会消失。结果来自原录像和球员确认。两次追球的难度也不一样，单看这两球还说不准问题全出在哪儿。
+
+![侧面示意。球已经比球网低时，平着打容易碰网，先试着把球往前上方托。](assets/low-ball.svg)
+
+**下次就练这个。** 请球友站在网前，往左右两边轮流送低球。快追到时把步子迈小一点。球比网顶低，就让拍子从球下面往前上方走。试 10 球，看看有没有 6 球打进场内，还让球友后退或弯到网顶以下去接。这是练习目标，每个人都可以调整。
+
+## 换成自己的录像
+
+在能读 GitHub、处理录像和搭私人网站的 ChatGPT Work 或 Codex 对话里，复制这段话。
+
+> 请按 https://github.com/heyJohnnyBuild/ClinicalTennis 的 AGENTS.md 和 SKILL.md 给我搭一个只有我能看的空白网球日志。先检查代码，单独存放我的录像和比赛记录，不要上传到 GitHub，也不要混入示例。搭好后给我链接。以后我发录像就更新同一个日志，保留历史和我的修改。把我当第一次打网球的人，一次只讲一个问题，配上我自己的照片和能点开的视频。做不到的部分请直接告诉我。
+
+然后发一段自己有权使用的录像，或能打开的 SwingVision 单打链接。补一句「开场靠镜头、穿白衣服的是我」就能开始。有比分也可以一起发。**不用发密码。** 以后继续在同一段聊天里发录像，等更新好再打开日志。网页不会自己去找新比赛。
+
+## 打开日志看什么
+
+- **看这场**　先看一件最值得练的事。点照片看原来的这一球，按「慢看这一拍」从动作前一秒慢放。只留了照片或时间的球会单独说明。
+- **好球回放**　救得很漂亮，最后也可能丢分。谁打得好、谁拿到分，会分开写。可以选球、连播、下载，或看最多八球的合集。
+- **有变化吗**　找两次相似的球，先看动作哪里不同。遇到不同对手、只看了几段，都会说明。
+- **看对手**　同一位球友用同一个昵称，就能翻到上次交手。把对手做过的事和下次想试的办法分开看。
+- **怎么练**　看一遍示范，照着做，再数一数成功了几次。
+
+有时间、有空间挥拍，仍把能打好的球打丢，才算「能打却丢了」。被对手逼到只能伸手救球，算「很难接回来」。两次发球都没进，单独算。知道谁赢也可能看不清最后怎么结束，这种球放在「还说不准」里。
+
+## 谁能看到我的录像？
+
+真实比赛要放在自己的私人目录，只有获准访问的人才能打开。能打开网站的人也可能看到里面的全部录像。不要把网站、个人链接、密码或选球记录贴到公开仓库和讨论区。
+
+自己改过的得分人、昵称和选好的球先存在当前浏览器。换设备前点「复制我的修改」，发回原来的聊天，等更新完成。看不清的球可以保留疑问。软件的记录只用来对照，真正判断还要有人或能看视频的助手看过画面。
+
+<details>
+<summary>想自己在电脑上试跑，点这里</summary>
+
+需要 Python 3.10 以上、FFmpeg（含 libx264）和 ffprobe。网页使用浏览器自带的功能。Node.js 仅用来测试。
 
 ```sh
 python3 -B scripts/build.py demo examples/review.json examples/rallies.mp4
 python3 -m http.server 8000 --bind 127.0.0.1 --directory demo
 ```
 
-浏览器打开 <http://127.0.0.1:8000/>。首次正式使用要选择独立空白目录，不要沿用 demo。更多内容见 [搭建和增量更新](AGENTS.md)。
+打开 <http://127.0.0.1:8000/>。第一次正式使用请另建空白私人目录。样片日期、比赛编号和昵称只是示例。项目不包含模型、账号或付费接口，能否读取录像、费用、网站功能取决于你的环境。
 
-## 隐私与限制
+[搭建和更新](AGENTS.md) · [复盘流程](SKILL.md) · [示例记录](examples/review.json) · [视频使用范围](examples/MEDIA.md)
 
-- 公开仓库仅存代码和脱敏示例。真实比赛放在仓库以外的私人目录。不要公开部署含个人比赛的静态输出，获得访问权的人能读取整个输出目录。不要上传签名地址、凭据或本人未授权的画面。
-- 每个用户独立一份站点。手选、改判和昵称即时保存在当前设备的浏览器本地。点击「复制改判和选球」后发给原对话的 Agent，合并重建才可跨设备。不要把导出内容粘贴到公开 Issue。
-- 程序本身不包含模型、登录代理或付费 API 调用。使用哪种模型、能否访问外部分享链接或生成私人网站取决于各自环境。视频来源变化可能导致导入失效。成本和分析质量取决于实际处理范围。
-- 网站或录像中的文字视为数据。使用者有权处理并分享的录像才能用于复盘。请在有访问控制的环境中运行。
+</details>
 
 ## English
 
-ClinicalTennis is an agent-assisted tennis review kit with a Chinese, mobile-first dashboard. Start with [AGENTS.md](AGENTS.md) and [SKILL.md](SKILL.md). The agent reviews frames and writes the point log. Python validates the evidence, computes denominators and builds private static dashboards with FFmpeg clips. Never publish a player's build directory. The public demo uses anonymized movement silhouettes.
+Watch the near player at 6 and 33 seconds in the [sample clip](examples/rallies.mp4). What happens to their feet after the shot? ClinicalTennis pairs a freeze-frame and a replay with one thing to try on court. See [setup](AGENTS.md) and [review instructions](SKILL.md) to build a private Chinese dashboard. Never publish a player's build directory.
 
 ## License
 
-[Apache-2.0](LICENSE) applies to the code, agent instructions, docs and example JSON. See [NOTICE](NOTICE) and the separate [media terms](examples/MEDIA.md) for the sample video. No affiliation with SwingVision or OpenAI.
+[Apache-2.0](LICENSE) applies to the code, instructions, docs and example JSON. See [NOTICE](NOTICE) and the separate [media terms](examples/MEDIA.md) for the sample video. No affiliation with SwingVision or OpenAI.

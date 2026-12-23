@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="title desc" lang="zh-CN">
+ <title id="title">球比网顶低，先往上托</title>
+ <desc id="desc">从侧面看，同一颗低球直接往前打容易碰网。把球往前上方送，给网顶多留一些空间。</desc>
+ <defs>
+  <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+   <path d="M0 8V0H8" fill="none" stroke="#9fb4c9" stroke-width="2"/>
+  </pattern>
+  <marker id="up" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3">
+   <path d="M0 0L6 3L0 6Z" fill="#39deb9"/>
+  </marker>
+ </defs>
+ <rect width="760" height="330" rx="22" fill="#102942"/>
+ <path d="M0 254H760V308Q760 330 738 330H22Q0 330 0 308Z" fill="#194161"/>
+ <path d="M0 254H760" stroke="#a7c4d5" stroke-width="3"/>
+ <rect x="418" y="135" width="19" height="119" fill="url(#mesh)"/>
+ <path d="M418 254V135H437V254" fill="none" stroke="#aec7d7" stroke-width="3"/>
+ <path d="M413 135H442" stroke="white" stroke-width="9"/>
+ <path d="M115 199Q248 169 414 184" fill="none" stroke="#ff997e" stroke-dasharray="9 10" stroke-width="5"/>
+ <path d="M404 175L422 193M404 193L422 175" stroke="#ff997e" stroke-width="6" stroke-linecap="round"/>
+ <path d="M115 199Q413 -92 691 231" fill="none" stroke="#39deb9" stroke-width="6" stroke-linecap="round" marker-end="url(#up)"/>
+ <path d="M44 235L69 221" stroke="white" stroke-width="10" stroke-linecap="round"/>
+ <ellipse cx="84" cy="211" rx="9" ry="25" transform="rotate(-31 84 211)" fill="#69829a" stroke="white" stroke-width="4"/>
+ <circle cx="115" cy="199" r="13" fill="#e3fa62"/>
+ <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="600">
+  <text x="32" y="47" fill="#ccdfef">从侧面看</text>
+  <text x="283" y="102" fill="#68efd1">先往上托</text>
+  <text x="227" y="219" fill="#ffb49c">平着打容易碰网</text>
+  <text x="455" y="145" fill="#fff">网顶</text>
+  <text x="35" y="301" fill="#e3fa62">球比网顶低</text>
+  <text x="724" y="301" text-anchor="end" fill="#c7dce9" font-size="21" font-weight="400">示意图，实际球路看录像</text>
+ </g>
+</svg>

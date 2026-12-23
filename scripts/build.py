@@ -13,6 +13,7 @@ def check(r):
     require(len(pts)==sum(not p.get('skip') for p in r['points']),'编号重复')
     for i,p in pts.items():
         require(type(i)==int and i>0 and math.isfinite(p['end']),'需正整数编号和有效时间')
+        if 'watch' in p:require(isinstance(p['watch'],str) and bool(p['watch'].strip()),'写一句看球时要留意的动作')
         if p.get('highlight'):require(p.get('side') in ('我','对手','双方'),'高光需注明精彩方')
         if p.get('time') is not None:require(p['start']<=p['time']<=p['end'],'时间不在回合内')
     top=r.get('top',[])
@@ -20,6 +21,10 @@ def check(r):
     for group in ['progress','tactics','goals']:
         for row in r.get(group,[]):
             ids=row['ids'];require(ids and all(i in pts and pts[i].get('film') for i in ids),'缺少实际画面证据')
+            if 'steps' in row:
+                require(isinstance(row['steps'],list) and 1<=len(row['steps'])<=3 and all(isinstance(s,str) and s.strip() for s in row['steps']),'练习要有一到三步')
+            if 'target' in row:require(isinstance(row['target'],str) and row['target'].strip(),'写清怎样算练到了')
+            if 'diagram' in row:require(row['diagram']=='low-ball','不认识这张示意图')
             if group=='progress':
                 require(row['tag'] in ['体能','战术','心理','技术'] and len(set(ids))>=2 and pts[ids[0]]['start']<pts[ids[-1]]['start'],'趋势需前后对照')
             for link in row.get('links',[]):require(link['url'].startswith('https://'),'教程必须使用 HTTPS')
@@ -43,7 +48,7 @@ def render(r,video,out):
         cover=d/(name+'.jpg');clip=d/(name+'.mp4')
         if not cover.exists():make(cover,['-ss',str(min(t,max(0,b-.08))),'-i',str(video),'-frames:v','1','-vf','scale=768:-2'])
         p['cover']=str(cover.relative_to(out))
-        if not p.get('highlight') and not p.get('media') and not p.get('appUE') and p['cause'] not in ['我非受迫','我受迫'] and not any(p['id'] in x['ids'] for g in ('progress','tactics','goals') for x in r.get(g,[])):continue
+        if not p.get('highlight') and not p.get('practice') and not p.get('media') and not p.get('appUE') and p['cause'] not in ['我非受迫','我受迫'] and not any(p['id'] in x['ids'] for g in ('progress','tactics','goals') for x in r.get(g,[])):continue
         if not clip.exists():make(clip,['-ss',str(a),'-i',str(video),'-t',str(b-a),'-map','0:v:0','-map','0:a:0?','-map_metadata','-1','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart'])
         require(abs(probe(clip)[0]-(b-a))<.6,'单球时长异常')
         p['cover']=str(cover.relative_to(out));p['clip']=str(clip.relative_to(out));clips[p['id']]=clip
@@ -90,7 +95,7 @@ def build(out,src=None,film=None):
         if not film and old and old.get('fps'):r.setdefault('fps',old['fps'])
         if film:render(r,film.resolve(strict=True),out)
         records=[x for x in records if x['match']!=r['match']]+[r]
-    for a in ['index.html','desk.css','desk.js']:shutil.copyfile(ASSETS/a,out/a)
+    for a in ['index.html','desk.css','desk.js','low-ball.svg']:shutil.copyfile(ASSETS/a,out/a)
     (out/'rally-v1.txt').write_text('rally-review/1')
     tmp=out/'matches.pending'
     tmp.write_text(json.dumps(sorted(records,key=lambda x:x['date'],reverse=True),ensure_ascii=False,allow_nan=False));tmp.replace(file)
